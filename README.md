@@ -6,13 +6,20 @@ Plain HTML, CSS and JS. No build step, no trackers. The one display font (Pirata
 
 - `index.html` – content (beats, about, links, contact)
 - `style.css` – dark mode and light mode (photocopy look), picked from the device setting
-- `main.js` – follows the device theme, click-to-load YouTube player, copy email
+- `main.js` – follows the device theme, audio player (play/pause, seek, one beat at a time), effects, copy email
 - `assets/` – photos, cover art, fonts
 
 ## Add a new beat
 
-Copy a `<li class="beat" ...>` block in `index.html`, set `data-video` to the YouTube video id,
-put a square cover (300×300) in `assets/` and point the `<img>` at it.
+Copy a `<li class="beat" ...>` block in `index.html`, change `data-title`, the labels, the cover
+(square, 300×300, in `assets/`) and the `<audio src>`. Put the MP3 in `assets/audio/`.
+
+Expected audio files right now:
+
+- `assets/audio/error404.mp3`
+- `assets/audio/u-were-the-problem.mp3`
+
+Without them the player shows the beat as "not available".
 
 ## Run locally
 

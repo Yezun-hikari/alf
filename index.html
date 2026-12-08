@@ -37,25 +37,31 @@
     <section id="beats" class="beats" aria-labelledby="beats-h">
       <h2 id="beats-h" class="label">beats</h2>
       <ul class="beats__grid">
-        <li class="beat" data-video="ekOAtUAnXbg">
+        <li class="beat" data-title="ERROR404">
           <div class="beat__media">
-            <button class="beat__cover" type="button" aria-label="play ERROR404">
-              <img src="assets/error404.jpg" width="300" height="300" alt="" loading="lazy">
-            </button>
+            <img class="beat__img" src="assets/error404.jpg" width="300" height="300" alt="" loading="lazy">
+            <div class="player">
+              <button class="player__btn" type="button" aria-label="play ERROR404"></button>
+              <input class="player__bar" type="range" min="0" max="1000" step="1" value="0" aria-label="position in ERROR404" aria-valuetext="0:00">
+              <span class="player__time" aria-hidden="true">0:00</span>
+            </div>
+            <audio preload="none" src="assets/audio/error404.mp3"></audio>
           </div>
           <h3 class="beat__title">ERROR404</h3>
           <p class="beat__meta">ken carson xperiment type · <time datetime="2026-12-08">dec 8, 2026</time></p>
-          <button class="beat__close" type="button" hidden>close player</button>
         </li>
-        <li class="beat" data-video="NmRMQy-GVMI">
+        <li class="beat" data-title="u were the problem i solved it">
           <div class="beat__media">
-            <button class="beat__cover" type="button" aria-label="play u were the problem i solved it">
-              <img src="assets/u-were-the-problem.jpg" width="300" height="300" alt="" loading="lazy">
-            </button>
+            <img class="beat__img" src="assets/u-were-the-problem.jpg" width="300" height="300" alt="" loading="lazy">
+            <div class="player">
+              <button class="player__btn" type="button" aria-label="play u were the problem i solved it"></button>
+              <input class="player__bar" type="range" min="0" max="1000" step="1" value="0" aria-label="position in u were the problem i solved it" aria-valuetext="0:00">
+              <span class="player__time" aria-hidden="true">0:00</span>
+            </div>
+            <audio preload="none" src="assets/audio/u-were-the-problem.mp3"></audio>
           </div>
           <h3 class="beat__title">u were the problem i solved it</h3>
           <p class="beat__meta">ken carson x osamason type · <time datetime="2026-12-05">dec 5, 2026</time></p>
-          <button class="beat__close" type="button" hidden>close player</button>
         </li>
         <li class="beat beat--more">
           <a class="beat__media beat__link" href="https://www.beatstars.com/prodbyalfi" target="_blank" rel="noopener">

@@ -6,38 +6,90 @@
   paint();
   light.addEventListener('change', paint);
 
-  /* ── beats: swap the cover for the youtube player on click ── */
-  const beats = [...document.querySelectorAll('.beat[data-video]')];
-
-  const close = (beat, focusCover) => {
-    const frame = beat.querySelector('iframe');
-    if (!frame) return;
-    frame.remove();
-    const cover = beat.querySelector('.beat__cover');
-    cover.hidden = false;
-    beat.querySelector('.beat__close').hidden = true;
-    if (focusCover) cover.focus();
-  };
-
-  const open = (beat) => {
-    beats.forEach((b) => b !== beat && close(b, false));
-    const cover = beat.querySelector('.beat__cover');
-    const title = beat.querySelector('.beat__title').textContent;
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${beat.dataset.video}?autoplay=1&rel=0`;
-    f.title = `${title} (prod. alfi)`;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.setAttribute('allowfullscreen', '');
-    beat.querySelector('.beat__media').append(f);
-    cover.hidden = true;
-    const closeBtn = beat.querySelector('.beat__close');
-    closeBtn.hidden = false;
-    closeBtn.focus();
+  /* ── beats: own audio player on each cover ── */
+  const beats = [...document.querySelectorAll('.beat[data-title]')];
+  const fmt = (t) => {
+    if (!isFinite(t)) return '0:00';
+    const m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return `${m}:${String(sec).padStart(2, '0')}`;
   };
 
   beats.forEach((beat) => {
-    beat.querySelector('.beat__cover').addEventListener('click', () => open(beat));
-    beat.querySelector('.beat__close').addEventListener('click', () => close(beat, true));
+    const audio = beat.querySelector('audio');
+    const btn = beat.querySelector('.player__btn');
+    const bar = beat.querySelector('.player__bar');
+    const time = beat.querySelector('.player__time');
+    const title = beat.dataset.title;
+    let seeking = false;
+
+    const show = () => {
+      if (beat.classList.contains('is-error')) return;
+      const d = audio.duration, t = audio.currentTime;
+      const p = d ? t / d : 0;
+      if (!seeking) bar.value = Math.round(p * 1000);
+      bar.style.setProperty('--p', (bar.value / 10) + '%');
+      bar.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
+      time.textContent = d ? `${fmt(t)} / ${fmt(d)}` : fmt(t);
+    };
+
+    const toggle = () => {
+      if (beat.classList.contains('is-error')) return;
+      if (audio.paused) {
+        beats.forEach((b) => { if (b !== beat) b.querySelector('audio').pause(); });
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    };
+
+    btn.addEventListener('click', toggle);
+    beat.querySelector('.beat__img').addEventListener('click', toggle);
+
+    audio.addEventListener('play', () => {
+      beat.classList.add('is-playing');
+      btn.setAttribute('aria-label', `pause ${title}`);
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title, artist: 'prod. alfi',
+          artwork: [{ src: beat.querySelector('.beat__img').src, sizes: '300x300', type: 'image/jpeg' }],
+        });
+      }
+    });
+    audio.addEventListener('pause', () => {
+      beat.classList.remove('is-playing');
+      if (beat.classList.contains('is-error')) return;
+      btn.setAttribute('aria-label', `play ${title}`);
+    });
+    audio.addEventListener('ended', () => { audio.currentTime = 0; show(); });
+    audio.addEventListener('timeupdate', show);
+    audio.addEventListener('loadedmetadata', show);
+    audio.addEventListener('error', () => {
+      beat.classList.add('is-error');
+      beat.classList.remove('is-playing');
+      btn.setAttribute('aria-label', `${title} not available`);
+      time.textContent = '–';
+    });
+
+    // arrow keys jump 5 seconds
+    bar.addEventListener('keydown', (e) => {
+      const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (!dir || !audio.duration) return;
+      e.preventDefault();
+      audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + dir * 5));
+      show();
+    });
+    // seeking with the bar (mouse or touch)
+    bar.addEventListener('input', () => {
+      seeking = true;
+      bar.style.setProperty('--p', (bar.value / 10) + '%');
+      if (audio.duration) time.textContent = `${fmt(bar.value / 1000 * audio.duration)} / ${fmt(audio.duration)}`;
+    });
+    bar.addEventListener('change', () => {
+      seeking = false;
+      if (audio.readyState === 0) audio.load();
+      const jump = () => { audio.currentTime = bar.value / 1000 * audio.duration; show(); };
+      if (audio.duration) jump(); else audio.addEventListener('loadedmetadata', jump, { once: true });
+    });
   });
 
   /* ── motion helpers ── */
@@ -59,7 +111,7 @@
     /* covers tilt toward the mouse, with a moving reflection */
     document.querySelectorAll('.beat__media').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
-        if (card.querySelector('iframe')) return;
+        if (e.target.closest('.player')) { card.dispatchEvent(new Event('pointerleave')); return; }
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
