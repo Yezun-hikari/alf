@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>alfi — underground producer</title>
+  <meta name="description" content="prod. alfi — underground producer from germany. dark rage, experimental & melodic rage beats.">
+  <meta name="theme-color" content="#070b0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e8e4da" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="prod. alfi">
+  <meta property="og:description" content="dark rage / experimental / melodic rage. underground, germany.">
+  <meta property="og:image" content="assets/alfi.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070b0b'/%3E%3Cpath d='M16 4 6 28M16 4l10 24M8 18h16' stroke='%23d1121b' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // set theme before first paint
+    (function () {
+      var t = localStorage.getItem('alfi-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#tape">skip to beats</a>
+
+  <!-- film grain, sits on top of everything, ignores pointer -->
+  <svg class="grain" aria-hidden="true">
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+
+  <header class="bar">
+    <a class="bar__tag" href="#top" aria-label="alfi, back to top">prod.alfi</a>
+    <nav class="bar__nav" aria-label="sections">
+      <a href="#tape">beats</a>
+      <a href="#who">who</a>
+      <a href="#links">links</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="flash" type="button" aria-pressed="false" aria-label="toggle light mode">
+      <span class="flash__dot" aria-hidden="true"></span>
+      <span class="flash__label">flash <b>off</b></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__photo">
+        <img src="assets/alfi.jpg" width="900" height="900" alt="alfi with a striped knit beanie, hands pressed together over his face, lit by a camera flash in a dark room">
+        <span class="hero__exif" aria-hidden="true">IMG_0404.JPG — ISO 3200 — flash fired</span>
+      </div>
+
+      <div class="hero__text">
+        <p class="hero__prod">prod.</p>
+        <h1 id="hero-name" class="hero__name" data-text="alfi">alfi</h1>
+        <p class="hero__line">underground producer from germany<span class="flag" role="img" aria-label="germany"></span></p>
+        <ul class="hero__genres" aria-label="sound">
+          <li>dark rage</li>
+          <li>experimental</li>
+          <li>melodic rage</li>
+        </ul>
+        <div class="hero__cta">
+          <a class="btn btn--red" href="#tape">hear the beats</a>
+          <a class="btn" href="#contact">artist? hit me</a>
+        </div>
+      </div>
+
+      <p class="stamp" aria-hidden="true">no<br>sleep<br>sessions</p>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>dark rage</span><i>✝</i><span>experimental</span><i>✝</i><span>melodic rage</span><i>✝</i><span>ken carson type</span><i>✝</i><span>osamason type</span><i>✝</i><span>made in germany</span><i>✝</i>
+        <span>dark rage</span><i>✝</i><span>experimental</span><i>✝</i><span>melodic rage</span><i>✝</i><span>ken carson type</span><i>✝</i><span>osamason type</span><i>✝</i><span>made in germany</span><i>✝</i>
+      </div>
+    </div>
+
+    <!-- BEATS -->
+    <section id="tape" class="tape" aria-labelledby="tape-h">
+      <header class="sec-head">
+        <span class="sec-head__no">01</span>
+        <h2 id="tape-h">side a</h2>
+        <p class="sec-head__note">latest drops. full catalog &amp; licenses on beatstars.</p>
+      </header>
+
+      <ol class="tracks">
+        <li class="track" data-video="ekOAtUAnXbg" data-cover="assets/error404.jpg">
+          <span class="track__no">a1</span>
+          <div class="track__main">
+            <h3 class="track__title glitch" data-text="ERROR404">ERROR404</h3>
+            <p class="track__meta">ken carson × xperiment type <span class="sep">/</span> <time datetime="2026-12-08">08.12.26</time></p>
+          </div>
+          <button class="track__play" type="button" aria-expanded="false" aria-label="play ERROR404">
+            <span class="tri" aria-hidden="true"></span><span class="track__play-label">play</span>
+          </button>
+          <div class="track__player" hidden></div>
+        </li>
+
+        <li class="track" data-video="NmRMQy-GVMI" data-cover="assets/u-were-the-problem.jpg">
+          <span class="track__no">a2</span>
+          <div class="track__main">
+            <h3 class="track__title glitch" data-text="u were the problem i solved it">u were the problem i solved it</h3>
+            <p class="track__meta">ken carson × osamason type <span class="sep">/</span> <time datetime="2026-12-05">05.12.26</time></p>
+          </div>
+          <button class="track__play" type="button" aria-expanded="false" aria-label="play u were the problem i solved it">
+            <span class="tri" aria-hidden="true"></span><span class="track__play-label">play</span>
+          </button>
+          <div class="track__player" hidden></div>
+        </li>
+
+        <li class="track track--more">
+          <span class="track__no">a3</span>
+          <div class="track__main">
+            <h3 class="track__title">more in the vault</h3>
+            <p class="track__meta">full catalog, leases & exclusives</p>
+          </div>
+          <a class="track__play" href="https://www.beatstars.com/prodbyalfi" target="_blank" rel="noopener">
+            <span class="arrow" aria-hidden="true">↗</span><span class="track__play-label">beatstars</span>
+          </a>
+        </li>
+      </ol>
+
+      <!-- cover that follows the cursor on desktop -->
+      <img class="peek" alt="" aria-hidden="true" width="300" height="300">
+    </section>
+
+    <!-- ABOUT -->
+    <section id="who" class="who" aria-labelledby="who-h">
+      <header class="sec-head">
+        <span class="sec-head__no">02</span>
+        <h2 id="who-h">who</h2>
+      </header>
+      <div class="who__body">
+        <p class="who__big">yo. i make beats for the ones who sound like <em>3am</em> feels.</p>
+        <div class="who__cols">
+          <p>i'm alfi, an underground producer from germany. mostly dark rage, experimental and melodic rage: distorted 808s, synths that feel like they're about to break, melodies sitting somewhere between pretty and wrong.</p>
+          <p>i'm looking for artists whose sound fits my production style. if you think we could make something interesting together, hit me back and i'll send over some beats.</p>
+        </div>
+        <p class="who__sign">best,<br><span>alf</span></p>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section id="links" class="links" aria-labelledby="links-h">
+      <header class="sec-head">
+        <span class="sec-head__no">03</span>
+        <h2 id="links-h">find me</h2>
+      </header>
+      <ul class="linklist">
+        <li><a href="https://www.beatstars.com/prodbyalfi" target="_blank" rel="noopener"><span class="linklist__k">beatstars</span><span class="linklist__v">@prodbyalfi</span><span class="linklist__a" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://youtube.com/@prodbyalfi" target="_blank" rel="noopener"><span class="linklist__k">youtube</span><span class="linklist__v">@prodbyalfi</span><span class="linklist__a" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.tiktok.com/@prodbyalfi" target="_blank" rel="noopener"><span class="linklist__k">tiktok</span><span class="linklist__v">@prodbyalfi</span><span class="linklist__a" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.instagram.com/prodbyalfi" target="_blank" rel="noopener"><span class="linklist__k">instagram</span><span class="linklist__v">@prodbyalfi</span><span class="linklist__a" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://genius.com/artists/Prodbyalfi" target="_blank" rel="noopener"><span class="linklist__k">genius</span><span class="linklist__v">@prodbyalfi</span><span class="linklist__a" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <header class="sec-head">
+        <span class="sec-head__no">04</span>
+        <h2 id="contact-h">hit me back</h2>
+      </header>
+      <p class="contact__lead">artists, managers, labels: send me your stuff, i'll send over beats.</p>
+      <a class="contact__mail" href="mailto:prodbyalfii@gmail.com?subject=beats%20%2F%20collab">prodbyalfii<wbr>@gmail.com</a>
+      <button class="copy" type="button" data-copy="prodbyalfii@gmail.com">copy address</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span class="year">2026</span> prod. alfi</span>
+    <span>made in germany, after dark</span>
+    <a href="#top">back up ↑</a>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
