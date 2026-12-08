@@ -1,110 +1,98 @@
 (() => {
   const root = document.documentElement;
-  root.classList.add('js');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const store = {
+    get() { try { return localStorage.getItem('alfi-theme'); } catch { return null; } },
+    set(v) { try { localStorage.setItem('alfi-theme', v); } catch { /* private mode: theme just won't persist */ } },
+  };
 
   /* ── theme: "flash" on = light mode ── */
-  const btn = document.querySelector('.flash');
-  const label = btn.querySelector('.flash__label b');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flash = document.querySelector('.flash');
+  const flashState = flash.querySelector('.flash__state');
 
   const paint = (theme) => {
-    root.dataset.theme = theme;
     const on = theme === 'light';
-    btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'switch to dark mode' : 'switch to light mode');
-    label.textContent = on ? 'on' : 'off';
+    root.dataset.theme = on ? 'light' : 'dark';
+    flash.setAttribute('aria-pressed', String(on));
+    flashState.textContent = on ? 'on' : 'off';
+    themeMeta.content = on ? '#efefec' : '#050606';
   };
   paint(root.dataset.theme);
 
-  btn.addEventListener('click', () => {
+  flash.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('alfi-theme', next);
+    paint(next);
+    store.set(next);
     if (!reduced && next === 'light') {
       document.body.classList.remove('is-flashing');
-      void document.body.offsetWidth; // restart animation
+      void document.body.offsetWidth; // restart the animation
       document.body.classList.add('is-flashing');
     }
-    paint(next);
   });
 
-  // follow the OS until the visitor picks one
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('alfi-theme')) paint(e.matches ? 'light' : 'dark');
+    const saved = store.get();
+    if (saved !== 'light' && saved !== 'dark') paint(e.matches ? 'light' : 'dark');
   });
 
-  /* ── tracks: load the youtube player only on click ── */
-  document.querySelectorAll('.track[data-video]').forEach((track) => {
-    const play = track.querySelector('.track__play');
-    const slot = track.querySelector('.track__player');
-    const text = play.querySelector('.track__play-label');
-    const title = track.querySelector('.track__title').textContent;
+  /* ── beats: swap the cover for the youtube player on click ── */
+  const beats = [...document.querySelectorAll('.beat[data-video]')];
 
-    play.addEventListener('click', () => {
-      document.querySelector('.peek')?.classList.remove('is-on');
-      const open = play.getAttribute('aria-expanded') === 'true';
-      if (open) {
-        slot.replaceChildren();
-        slot.hidden = true;
-        play.setAttribute('aria-expanded', 'false');
-        text.textContent = 'play';
-        return;
-      }
-      // close any other open player
-      document.querySelectorAll('.track__play[aria-expanded="true"]').forEach((b) => b.click());
+  const close = (beat, focusCover) => {
+    const frame = beat.querySelector('iframe');
+    if (!frame) return;
+    frame.remove();
+    const cover = beat.querySelector('.beat__cover');
+    cover.hidden = false;
+    beat.querySelector('.beat__close').hidden = true;
+    if (focusCover) cover.focus();
+  };
 
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${track.dataset.video}?autoplay=1&rel=0&modestbranding=1`;
-      f.title = `${title} (prod. alfi)`;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.loading = 'lazy';
-      slot.append(f);
-      slot.hidden = false;
-      play.setAttribute('aria-expanded', 'true');
-      text.textContent = 'stop';
-    });
+  const open = (beat) => {
+    beats.forEach((b) => b !== beat && close(b, false));
+    const cover = beat.querySelector('.beat__cover');
+    const title = beat.querySelector('.beat__title').textContent;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${beat.dataset.video}?autoplay=1&rel=0`;
+    f.title = `${title} (prod. alfi)`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    beat.querySelector('.beat__media').append(f);
+    cover.hidden = true;
+    const closeBtn = beat.querySelector('.beat__close');
+    closeBtn.hidden = false;
+    closeBtn.focus();
+  };
+
+  beats.forEach((beat) => {
+    beat.querySelector('.beat__cover').addEventListener('click', () => open(beat));
+    beat.querySelector('.beat__close').addEventListener('click', () => close(beat, true));
   });
-
-  /* ── cover art peeking at the cursor ── */
-  const peek = document.querySelector('.peek');
-  if (peek && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let x = 0, y = 0, raf = 0;
-    const move = () => { peek.style.left = x + 'px'; peek.style.top = y + 'px'; raf = 0; };
-    document.querySelectorAll('.track[data-cover]').forEach((t) => {
-      t.addEventListener('mouseenter', () => {
-        if (t.querySelector('iframe')) return;
-        peek.src = t.dataset.cover;
-        peek.classList.add('is-on');
-      });
-      t.addEventListener('mouseleave', () => peek.classList.remove('is-on'));
-      t.addEventListener('mousemove', (e) => {
-        x = e.clientX + 150; y = e.clientY;
-        if (t.querySelector('iframe')) peek.classList.remove('is-on');
-        if (!raf) raf = requestAnimationFrame(move);
-      });
-    });
-  }
 
   /* ── copy email ── */
   const copy = document.querySelector('.copy');
-  copy?.addEventListener('click', async () => {
+  const status = document.querySelector('.copy__status');
+  let timer = 0;
+  copy.addEventListener('click', async () => {
+    const addr = copy.dataset.copy;
+    clearTimeout(timer);
     try {
-      await navigator.clipboard.writeText(copy.dataset.copy);
-      copy.textContent = 'copied ✝';
+      await navigator.clipboard.writeText(addr);
+      copy.textContent = 'copied';
+      status.textContent = 'email copied';
     } catch {
-      copy.textContent = copy.dataset.copy;
+      // clipboard blocked: select the address so it can be copied by hand
+      const mail = document.querySelector('.contact__mail');
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copy.textContent = 'selected, press copy';
+      status.textContent = 'email selected';
     }
-    setTimeout(() => (copy.textContent = 'copy address'), 2200);
+    timer = setTimeout(() => { copy.textContent = 'copy email'; status.textContent = ''; }, 2500);
   });
-
-  /* ── reveal on scroll ── */
-  const els = document.querySelectorAll('.sec-head, .track, .who__body > *, .linklist li, .contact__lead, .contact__mail');
-  els.forEach((el) => el.classList.add('reveal'));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach((el) => io.observe(el));
-
-  document.querySelector('.year').textContent = new Date().getFullYear();
 })();
