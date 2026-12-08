@@ -17,6 +17,8 @@
   <script>
     // follow the device: light or dark
     document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    // camera flash when the page opens (skipped for reduced motion)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
   </script>
 </head>
 <body>
