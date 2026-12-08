@@ -5,8 +5,8 @@ One-page site for alfi, an underground producer from germany (dark rage / experi
 Plain HTML, CSS and JS. No build step, no trackers. The one display font (Pirata One) is self-hosted, everything else is Arial.
 
 - `index.html` – content (beats, about, links, contact)
-- `style.css` – dark mode ("flash off") and light mode ("flash on", photocopy look)
-- `main.js` – theme toggle, click-to-load YouTube player, copy email
+- `style.css` – dark mode and light mode (photocopy look), picked from the device setting
+- `main.js` – follows the device theme, click-to-load YouTube player, copy email
 - `assets/` – photos, cover art, fonts
 
 ## Add a new beat

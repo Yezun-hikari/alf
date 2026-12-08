@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>prod. alfi</title>
   <meta name="description" content="prod. alfi, underground producer from germany. dark rage, experimental and melodic rage beats.">
-  <meta name="theme-color" content="#050606">
+  <meta name="theme-color" content="#050606" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#efefec" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="prod. alfi">
   <meta property="og:description" content="underground producer from germany. dark rage, experimental and melodic rage beats.">
@@ -14,23 +15,14 @@
   <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('alfi-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.dataset.theme = t;
-    })();
+    // follow the device: light or dark
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   </script>
 </head>
 <body>
   <a class="skip" href="#beats">skip to beats</a>
 
-  <header class="top">
-    <a class="top__name" href="#top">prod. alfi</a>
-    <button class="flash" type="button" aria-pressed="false">flash <span class="flash__state" aria-hidden="true">off</span></button>
-  </header>
-
-  <main id="top">
+  <main>
     <section class="hero" aria-label="intro">
       <img class="hero__photo" src="assets/alfi.jpg" width="900" height="900" fetchpriority="high"
            alt="alfi in a striped beanie, hands over his face">

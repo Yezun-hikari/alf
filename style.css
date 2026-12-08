@@ -58,32 +58,6 @@ button { font: inherit; color: inherit; }
 }
 .skip:focus { left: 8px; }
 
-/* white frame when the flash goes on */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 30;
-  background: #fff; opacity: 0; pointer-events: none;
-}
-body.is-flashing::after { animation: flash .5s ease-out; }
-@keyframes flash { from { opacity: .95; } to { opacity: 0; } }
-
-/* ── top line, sits on the photo ── */
-.top {
-  position: absolute; inset: 0 0 auto; z-index: 5;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 calc(var(--pad) - 10px);
-  color: #fff; mix-blend-mode: difference;
-  font-size: 13px;
-}
-.top__name, .flash {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
-  text-decoration: none;
-}
-.flash {
-  background: none; border: 0; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.flash__state { margin-left: .3em; }
-
 /* ── hero: the photo is the page ── */
 .hero {
   --h: max(560px, min(100svh, 1000px));
@@ -273,10 +247,6 @@ body.is-flashing::after { animation: flash .5s ease-out; }
   .who__photo { width: 150px; margin-bottom: 20px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.is-flashing::after { animation: none; }
-}
-
 @media print {
-  .top, .skip, .beat__close, .copy { display: none; }
+  .skip, .beat__close, .copy { display: none; }
 }

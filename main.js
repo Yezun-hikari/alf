@@ -1,41 +1,10 @@
 (() => {
   const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  const store = {
-    get() { try { return localStorage.getItem('alfi-theme'); } catch { return null; } },
-    set(v) { try { localStorage.setItem('alfi-theme', v); } catch { /* private mode: theme just won't persist */ } },
-  };
-
-  /* ── theme: "flash" on = light mode ── */
-  const flash = document.querySelector('.flash');
-  const flashState = flash.querySelector('.flash__state');
-
-  const paint = (theme) => {
-    const on = theme === 'light';
-    root.dataset.theme = on ? 'light' : 'dark';
-    flash.setAttribute('aria-pressed', String(on));
-    flashState.textContent = on ? 'on' : 'off';
-    themeMeta.content = on ? '#efefec' : '#050606';
-  };
-  paint(root.dataset.theme);
-
-  flash.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    paint(next);
-    store.set(next);
-    if (!reduced && next === 'light') {
-      document.body.classList.remove('is-flashing');
-      void document.body.offsetWidth; // restart the animation
-      document.body.classList.add('is-flashing');
-    }
-  });
-
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    const saved = store.get();
-    if (saved !== 'light' && saved !== 'dark') paint(e.matches ? 'light' : 'dark');
-  });
+  /* ── theme follows the device setting, live ── */
+  const light = matchMedia('(prefers-color-scheme: light)');
+  const paint = () => { root.dataset.theme = light.matches ? 'light' : 'dark'; };
+  paint();
+  light.addEventListener('change', paint);
 
   /* ── beats: swap the cover for the youtube player on click ── */
   const beats = [...document.querySelectorAll('.beat[data-video]')];
