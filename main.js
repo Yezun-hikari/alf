@@ -46,7 +46,7 @@
     beat.querySelector('.beat__img').addEventListener('click', toggle);
 
     audio.addEventListener('play', () => {
-      beat.classList.add('is-playing');
+      beat.classList.add('is-playing', 'is-started');
       btn.setAttribute('aria-label', `pause ${title}`);
       if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
